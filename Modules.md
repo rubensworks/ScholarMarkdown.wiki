@@ -22,7 +22,7 @@ end
 
 All available filters are listed below.
 
-# Acronyms
+# Acronym
 
 ## Usage
 
@@ -40,4 +40,82 @@ RDF,Resource Description Framework
 filter :scholar_acronym, acronyms: items['/acronyms.csv']
 ```
 
+# Citation
 
+Define citations using [BibMarkdown](https://github.com/RubenVerborgh/BibMarkdown).
+
+This allows you to make citations in Markdown as follows: `[Semantic Web](cite:cites semanticweb)`.
+
+## Usage
+
+`references.bib` (name can be changed) must exist in your `content/` folder.
+This file must be a [BibTex](http://www.bibtex.org/) file.
+
+```ruby
+filter :scholar_citation, bibfile: items['/references.bib'],
+                          style: 'lncs-custom'
+```
+
+# Header IDs to Section
+
+Moves IDs on headings to their parent section.
+
+```ruby
+filter :scholar_headerids_to_section
+```
+
+# Hyphenate IRI
+
+Hyphenate long IRIs.
+
+This also enables links to be tagged with `[My Link](http://example.org/){:.mandatory}` so that they are always included in print-mode.
+
+```ruby
+filter :scholar_hyphenate_iri
+```
+
+# Include Code
+
+Includes code blocks from external files.
+
+Example:
+```html
+````/code/my-code-snippet.js````
+```
+This will include the contents from `/content/code/my-code-snippet.js` in a `<pre />` tag.
+
+```ruby
+filter :scholar_include_code
+```
+
+# Labelify
+
+Add labels to elements such as figures and sections, and make them referenceable.
+
+Example:
+```html
+<figure id="my-figure">
+<img src="img/my-figure.svg" alt="[figure alt]">
+<figcaption markdown="block">
+Some caption
+</figcaption>
+</figure>
+
+Have a look at my figure in [](my-figure).
+```
+
+`[](my-figure)` will be automatically replaced by `Figure x`.
+
+You can add `class="listing"` to the `<figure />` tag to make it a Listing instead of a Figure.
+
+```ruby
+filter :scholar_labelify
+```
+
+# References to Footer
+
+Moves the references section into `<footer>`.
+
+```ruby
+filter :scholar_references_to_footer
+```
