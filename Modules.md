@@ -86,7 +86,7 @@ filter :scholar_dokieli, notifications: 'my notifications inbox URL',
                          annotations: 'my annotations URL'
 ```
 
-**Important: ** This filter must be defined **after** the `layout` definition.
+**Important:** This filter must be defined **after** the `layout` definition.
 
 # Header IDs to Section
 
