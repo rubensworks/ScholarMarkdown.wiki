@@ -4,6 +4,14 @@ It is based on [nanoc filters](https://nanoc.ws/doc/reference/filters/), which c
 
 This is an example of how these filters can be configured:
 ```ruby
+require 'scholarmarkdown/filter/acronym'
+require 'scholarmarkdown/filter/citation'
+require 'scholarmarkdown/filter/hyphenate_iri'
+require 'scholarmarkdown/filter/include_code'
+require 'scholarmarkdown/filter/labelify'
+require 'scholarmarkdown/filter/references_to_footer'
+require 'scholarmarkdown/filter/headerids_to_section'
+
 compile '/index.*' do
   filter :erb
   filter :scholar_citation, bibfile: items['/references.bib'],
@@ -37,6 +45,8 @@ RDF,Resource Description Framework
 ```
 
 ```ruby
+require 'scholarmarkdown/filter/acronym'
+
 filter :scholar_acronym, acronyms: items['/acronyms.csv']
 ```
 
@@ -52,6 +62,8 @@ This allows you to make citations in Markdown as follows: `[Semantic Web](cite:c
 This file must be a [BibTex](http://www.bibtex.org/) file.
 
 ```ruby
+require 'scholarmarkdown/filter/citation'
+
 filter :scholar_citation, bibfile: items['/references.bib'],
                           style: 'lncs-custom'
 ```
@@ -61,6 +73,8 @@ filter :scholar_citation, bibfile: items['/references.bib'],
 Moves IDs on headings to their parent section.
 
 ```ruby
+require 'scholarmarkdown/filter/headerids_to_section'
+
 filter :scholar_headerids_to_section
 ```
 
@@ -71,6 +85,8 @@ Hyphenate long IRIs.
 This also enables links to be tagged with `[My Link](http://example.org/){:.mandatory}` so that they are always included in print-mode.
 
 ```ruby
+require 'scholarmarkdown/filter/hyphenate_iri'
+
 filter :scholar_hyphenate_iri
 ```
 
@@ -85,6 +101,8 @@ Example:
 This will include the contents from `/content/code/my-code-snippet.js` in a `<pre />` tag.
 
 ```ruby
+require 'scholarmarkdown/filter/include_code'
+
 filter :scholar_include_code
 ```
 
@@ -109,6 +127,8 @@ Have a look at my figure in [](my-figure).
 You can add `class="listing"` to the `<figure />` tag to make it a Listing instead of a Figure.
 
 ```ruby
+require 'scholarmarkdown/filter/labelify'
+
 filter :scholar_labelify
 ```
 
@@ -117,5 +137,7 @@ filter :scholar_labelify
 Moves the references section into `<footer>`.
 
 ```ruby
+require 'scholarmarkdown/filter/references_to_footer'
+
 filter :scholar_references_to_footer
 ```
