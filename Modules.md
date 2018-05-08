@@ -68,6 +68,24 @@ filter :scholar_citation, bibfile: items['/references.bib'],
                           style: 'lncs-custom'
 ```
 
+# Dokieli annotations
+
+[Dokieli](https://dokie.li/) is an editor that allows people to add annotations and interact socially on articles.
+
+This Dokieli module adds scripts to your article that allows people to annotate your article.
+For this, you will need a notifications and annotations service, such as [mayktso](https://github.com/csarven/mayktso).
+
+## Usage
+
+Fill in your [notifications](https://dokie.li/docs#html-notification) and [annotations](https://dokie.li/docs#html-annotation) URL.
+
+```ruby
+require 'scholarmarkdown/filter/dokieli'
+
+filter :scholar_dokieli, notifications: 'my notifications inbox URL',
+                         annotations: 'my annotations URL'
+```
+
 # Header IDs to Section
 
 Moves IDs on headings to their parent section.
