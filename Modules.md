@@ -139,10 +139,10 @@ Some caption
 </figcaption>
 </figure>
 
-Have a look at my figure in [](my-figure).
+Have a look at my figure in [](#my-figure).
 ```
 
-`[](my-figure)` will be automatically replaced by `Figure x`.
+`[](#my-figure)` will be automatically replaced by `Figure x`.
 
 You can add `class="listing"` to the `<figure />` tag to make it a Listing instead of a Figure.
 
