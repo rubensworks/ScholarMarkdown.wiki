@@ -97,13 +97,34 @@ TODO: Write this text!
 
 Input:
 ```
+<del class="comment" data-author="RT">
+This is something that must be deleted.
+</del>
+
 {:.comment data-author="RT"}
 This is a comment about the text.
 ```
 
 Output:
 ```
+<strikethrough>This is a comment about the text. (RT)</strikethrough>
+
 [RT: This is a comment about the text.]
+```
+
+Optionally, you can specify the type of comment as follows:
+```
+{:.comment .spelling data-author="RT"}
+This is a comment on spelling.
+
+{:.comment .grammar data-author="RT"}
+This is a comment on grammar.
+
+{:.comment .rephrase data-author="RT"}
+This is something that needs rephrasing.
+
+{:.comment .reference.needed data-author="RT"}
+Something that needs a reference.
 ```
 
 ## Figures
