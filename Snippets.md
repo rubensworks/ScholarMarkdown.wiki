@@ -2,6 +2,54 @@ This page contains a list of useful snippets that can be used in your Markdown f
 
 _Note that any [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) or [Kramdown](https://kramdown.gettalong.org/quickref.html) notation will work right out-of-the-box._
 
+## Custom CSS visualizations with Kramdown
+
+As ScholarMarkdown internally supports [Kramdown](https://kramdown.gettalong.org/quickref.html) (an extension of [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)), you can add CSS attributes to text via the curly bracket notation ({:my-attribute}). The default template CSS includes several convenience classes ([shared.css](https://github.com/rubensworks/ScholarMarkdown/blob/master/bin/template/content/styles/shared.scss)), such as TODOs, comments, and reviewing statements.
+
+### Inline attributes
+
+For [inline attributes](https://kramdown.gettalong.org/quickref.html#inline-attributes), the curly brackets need to come after the inline element.
+
+Input:
+```
+This is a paragraph.
+_This sentence are badly grammared_{:.grammar}.
+The evaluation shows that we are better in _X%_{:.todo} of the cases*.*{:.reference.needed}.
+```
+
+Output:
+```html
+<p>This is a paragraph.
+<em class="grammar">This sentence are badly grammared</em>.
+The evaluation shows that we are better in <em class="todo">X%</em> of the cases<em class="reference needed">.</em>.</p>
+```
+
+### Block attributes
+
+For [block-level elements](https://kramdown.gettalong.org/quickref.html#block-attributes), the curly brackets need to come after the block-level element.
+
+Input:
+```
+This is a paragraph.
+
+>Please write a quote here
+{:.todo}
+
+Please write a paragraph here
+{:.todo}
+```
+
+Output:
+```
+<p>This is a paragraph.</p>
+
+<blockquote>
+  <p class="todo">Please write a quote here</p>
+</blockquote>
+
+<p class="todo">Please write a paragraph here</p>
+```
+
 ## Citations
 
 _Requires the [Citation](https://github.com/rubensworks/ScholarMarkdown/wiki/Modules#citation) module._
