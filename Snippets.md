@@ -174,3 +174,34 @@ Output:
 ```
 
 This figure will be referenceable with the notation `[](#my-code)`, which will output `Listing 1`.
+
+## Footnotes
+
+When you are writing articles, you sometimes want to include something that should not be part of the main text, but should nevertheless be mentioned somehow. For this, footnotes are typically used.
+
+Footnotes are typically placed at the end of a (printed) page, but as multiple printed pages do not make much sense on the Web, ScholarMarkdown collects all footnotes in one Footnotes section in the footer. This is a compromise between print-centric footnotes, and HTML [aside](https://www.w3schools.com/tags/tag_aside.asp) tags.
+
+Input:
+```
+The framework will call you when needed[^HollywoodPrinciple].
+
+[^HollywoodPrinciple]: This concept is also know as the: <q>Don't call us, we'll call you</q>
+```
+
+Output:
+```
+The framework will call you when needed<sup id="fnref:HollywoodPrinciple"><a href="#fn:HollywoodPrinciple" class="footnote">1</a></sup>.
+
+...
+
+<footer>
+  <section id="footnotes">
+    <h2>Footnotes</h2>
+    <ol>
+      <li id="fn:HollywoodPrinciple">
+        <p>This concept is also know as the: <q>Don’t call us, we’ll call you</q>&nbsp;<a href="#fnref:HollywoodPrinciple" class="reversefootnote">&#8617;</a></p>
+      </li>
+    </ol>
+  </section>
+</footer>
+```
