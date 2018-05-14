@@ -84,8 +84,8 @@ This requires a `semanticweb` bibtex entry to exist in your `references.bib` fil
 
 Input:
 ```
-{:.todo}
 Write this text!
+{:.todo}
 ```
 
 Output:
