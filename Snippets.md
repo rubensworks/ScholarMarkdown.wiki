@@ -97,19 +97,19 @@ TODO: Write this text!
 
 Input:
 ```
+{:.comment data-author="RT"}
+This is a comment about the text.
+
 <del class="comment" data-author="RT">
 This is something that must be deleted.
 </del>
-
-{:.comment data-author="RT"}
-This is a comment about the text.
 ```
 
 Output:
 ```
-<strikethrough>This is a comment about the text. (RT)</strikethrough>
-
 [RT: This is a comment about the text.]
+
+<strikethrough>This is a comment about the text. (RT)</strikethrough>
 ```
 
 Optionally, you can specify the type of comment as follows:
