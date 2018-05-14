@@ -4,7 +4,7 @@ _Note that any [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-
 
 ## Custom CSS visualizations with Kramdown
 
-As ScholarMarkdown internally supports [Kramdown](https://kramdown.gettalong.org/quickref.html) (an extension of [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)), you can add CSS attributes to text via the curly bracket notation ({:my-attribute}). The default template CSS includes several convenience classes ([shared.css](https://github.com/rubensworks/ScholarMarkdown/blob/master/bin/template/content/styles/shared.scss)), such as TODOs, comments, and reviewing statements.
+As ScholarMarkdown internally supports [Kramdown](https://kramdown.gettalong.org/quickref.html) (an extension of [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)), you can add CSS attributes to text via the curly bracket notation (`{:my-attribute}`). The default template CSS includes several convenience classes ([shared.css](https://github.com/rubensworks/ScholarMarkdown/blob/master/bin/template/content/styles/shared.scss)), such as TODOs, comments, and reviewing statements.
 
 ### Inline attributes
 
