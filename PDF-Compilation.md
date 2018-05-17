@@ -3,7 +3,7 @@ For this, there are several options.
 
 ## Manual
 
-With ScholarMarksdown, you can serve your article in a browser,
+With ScholarMarkdown, you can serve your article in a browser,
 and print your article to PDF using your browser's built-in print-mode.
 This works best in Google Chrome.
 
