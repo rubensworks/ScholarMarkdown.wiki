@@ -80,6 +80,12 @@ This requires a `semanticweb` bibtex entry to exist in your `references.bib` fil
 }
 ```
 
+## Math equations
+
+LaTeX math equations are one of the most powerful ways to write mathematical equations.
+
+This requires math-mode to be enabled.
+
 ## Todos
 
 Input:
