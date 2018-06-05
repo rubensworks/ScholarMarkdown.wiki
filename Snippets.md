@@ -84,7 +84,44 @@ This requires a `semanticweb` bibtex entry to exist in your `references.bib` fil
 
 LaTeX math equations are one of the most powerful ways to write mathematical equations.
 
-This requires math-mode to be enabled.
+This requires [the math-mode module to be enabled](https://github.com/rubensworks/ScholarMarkdown/wiki/Modules#math-mode).
+
+Equation block:
+```
+$$c = \pm\sqrt{a^2 + b^2 + caaa}$$
+```
+
+Inline equation:
+```
+\$$ 5 + 5 $$
+```
+
+Complex equation wrapped in a figure block:
+```
+<figure id="my-equation" class="equation" markdown="1">
+
+$$
+\begin{aligned}
+  & \phi(x,y) = \phi \left(\sum_{i=1}^n x_ie_i, \sum_{j=1}^n y_je_j \right)
+  = \sum_{i=1}^n \sum_{j=1}^n x_i y_j \phi(e_i, e_j) = \\
+  & (x_1, \ldots, x_n) \left( \begin{array}{ccc}
+      \phi(e_1, e_1) & \cdots & \phi(e_1, e_n) \\
+      \vdots & \ddots & \vdots \\
+      \phi(e_n, e_1) & \cdots & \phi(e_n, e_n)
+    \end{array} \right)
+  \left( \begin{array}{c}
+      y_1 \\
+      \vdots \\
+      y_n
+    \end{array} \right)
+\end{aligned}
+$$
+
+<figcaption markdown="block">
+That's a complex equation!
+</figcaption>
+</figure>
+```
 
 ## Todos
 
