@@ -1,9 +1,10 @@
 ScholarMarkdown consists of several modules that can be used to write your articles.
 
-It is based on [nanoc filters](https://nanoc.ws/doc/reference/filters/), which can be enabled or disabled in your `Rules` file.
+It is based on [nanoc filters](https://nanoc.ws/doc/reference/filters/) and preprocessors, which can be enabled or disabled in your `Rules` file.
 
-This is an example of how these filters can be configured:
+This is an example of how these modules can be configured:
 ```ruby
+require 'scholarmarkdown/preprocess/katex'
 require 'scholarmarkdown/filter/acronym'
 require 'scholarmarkdown/filter/citation'
 require 'scholarmarkdown/filter/hyphenate_iri'
@@ -11,6 +12,11 @@ require 'scholarmarkdown/filter/include_code'
 require 'scholarmarkdown/filter/labelify'
 require 'scholarmarkdown/filter/references_to_footer'
 require 'scholarmarkdown/filter/headerids_to_section'
+
+preprocess do
+  # Enables math-mode
+  preprocess_katex_assets
+end
 
 compile '/index.*' do
   filter :erb
@@ -28,7 +34,37 @@ compile '/index.*' do
 end
 ```
 
-All available filters are listed below.
+All available modules are listed below.
+
+# Math mode
+
+LaTeX math equations are one of the most powerful ways to write mathematical equations.
+Using the power of [KaTeX](https://khan.github.io/KaTeX/) and [SsKaTeX](https://github.com/ccorn/sskatex),
+LaTeX equations can be written directly within your markdown documents,
+and they will be displayed as nice equations.
+
+## Usage
+
+```
+require 'scholarmarkdown/preprocess/katex'
+
+preprocess do
+  preprocess_katex_assets
+end
+
+compile '/index.*' do
+  ...
+  filter :kramdown, math_engine: 'sskatex',
+                    math_engine_opts: {
+                      :katex_js=> File.join(Katex.gem_path, 'vendor', 'katex', 'javascripts', 'katex.js')
+                    }
+  ...
+end
+```
+
+After that, you will be able to write equations as explained in [Snippets - Math equations](https://github.com/rubensworks/ScholarMarkdown/wiki/Snippets#math-equations).
+
+## Usage
 
 # Acronym
 
