@@ -12,6 +12,8 @@ require 'scholarmarkdown/filter/include_code'
 require 'scholarmarkdown/filter/labelify'
 require 'scholarmarkdown/filter/references_to_footer'
 require 'scholarmarkdown/filter/headerids_to_section'
+require 'scholarmarkdown/filter/dokieli_ui'
+require 'scholarmarkdown/filter/annotations'
 
 preprocess do
   # Enables math-mode
@@ -31,6 +33,9 @@ compile '/index.*' do
   filter :scholar_headerids_to_section
   filter :rubypants
   layout '/default.*'
+  filter :scholar_dokieli_ui
+  filter :scholar_annotations, notifications: '...',
+                               annotations: '...'
 end
 ```
 
@@ -104,22 +109,38 @@ filter :scholar_citation, bibfile: items['/references.bib'],
                           style: 'lncs-custom'
 ```
 
-# Dokieli annotations
+# Dokieli UI
 
 [Dokieli](https://dokie.li/) is an editor that allows people to add annotations and interact socially on articles.
 
-This Dokieli module adds scripts to your article that allows people to annotate your article.
+This Dokieli module adds the required scripts and stylesheets to plug Dokieli into your article so that readers can use it without having to install anything.
+
+## Usage
+
+```ruby
+require 'scholarmarkdown/filter/dokieli_ui'
+
+filter ::scholar_dokieli_ui
+```
+
+**Important:** This filter must be defined **after** the `layout` definition.
+
+# Annotations and inbox links
+
+This module adds the proper metadata to your document to enable people to annotate your article with comments, likes and so on.
 For this, you will need a notifications and annotations server, which can be any Linked Data Platform-compatible service, such as [mayktso](https://github.com/csarven/mayktso), [trellis](https://github.com/trellis-ldp/trellis) or [solid](https://github.com/solid/node-solid-server).
+
+When the Dokieli is enabled, annotations can be added via the UI.
 
 ## Usage
 
 Fill in your [notifications](https://dokie.li/docs#html-notification) and [annotations](https://dokie.li/docs#html-annotation) URL.
 
 ```ruby
-require 'scholarmarkdown/filter/dokieli'
+require 'scholarmarkdown/filter/annotations'
 
-filter :scholar_dokieli, notifications: 'my notifications inbox URL',
-                         annotations: 'my annotations URL'
+filter ::scholar_annotations, notifications: 'my notifications inbox URL',
+                              annotations: 'my annotations URL'
 ```
 
 **Important:** This filter must be defined **after** the `layout` definition.
