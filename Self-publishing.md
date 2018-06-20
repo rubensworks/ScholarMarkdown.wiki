@@ -11,4 +11,4 @@ you could set up a system that will automatically re-publish your article every 
 
 **note**: Make sure that you deploy the output folder to GitHub pages by adding the following line to your `deploy` block: `local-dir: output`.
 
-Example of an article that is automatically published using Travis and GitHub Pages: https://rdfostrich.github.io/article-mocha-2018/ ([source](https://github.com/comunica/Article-ISWC2018-Demo))
+Example of an article that is automatically published using Travis and GitHub Pages: https://rdfostrich.github.io/article-mocha-2018/ ([source](https://github.com/rdfostrich/article-mocha-2018))
