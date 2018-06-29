@@ -8,7 +8,7 @@ If you don't have a Web server at your disposal,
 you could use [GitHub pages](https://pages.github.com/) to publish it on a GitHub domain.
 When combined with the [Travis continuous integration tool](https://travis-ci.org/),
 you could set up a system that will automatically re-publish your article every time you commit a change to GitHub. A detailed guide on how to do this can be found here: https://docs.travis-ci.com/user/deployment/pages/
-Create your `GITHUB_TOKEN` here: https://github.com/settings/tokens
+Create your `GITHUB_TOKEN` here: https://github.com/settings/tokens (requires at least _repo_ access)
 
 **note**: Make sure that you deploy the output folder to GitHub pages by adding the following line to your `deploy` block: `local-dir: output`.
 
