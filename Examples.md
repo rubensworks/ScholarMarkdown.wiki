@@ -1,5 +1,3 @@
-# Examples in the Wild
-
 * [Comunica: a Modular SPARQL Query Engine for the Web](https://github.com/comunica/Article-ISWC2018-Resource)
 * [Demonstration of Comunica, a Web framework for querying heterogeneous Linked Data interfaces](https://github.com/comunica/Article-ISWC2018-Demo)
 * [GraphQL-LD: Linked Data Querying with GraphQL](https://github.com/comunica/Article-ISWC2018-Demo-GraphQlLD)
