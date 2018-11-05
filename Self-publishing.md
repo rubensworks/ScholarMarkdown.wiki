@@ -13,3 +13,24 @@ Create your `GITHUB_TOKEN` here: https://github.com/settings/tokens (requires at
 **note**: Make sure that you deploy the output folder to GitHub pages by adding the following line to your `deploy` block: `local-dir: output`.
 
 Example of an article that is automatically published using Travis and GitHub Pages: https://rdfostrich.github.io/article-mocha-2018/ ([source](https://github.com/rdfostrich/article-mocha-2018))
+
+Reference contents of `.travis.yml`:
+```yaml
+language: ruby
+rvm:
+  - 2.4.0
+bundler_args: --without development
+script:
+  - bundle exec nanoc compile
+  - bundle exec nanoc check internal_links mixed_content stale
+cache:
+  - bundler
+deploy:
+  provider: pages
+  local-dir: output
+  skip-cleanup: true
+  github-token: $GITHUB_TOKEN  # Set in the settings page of your repository, as a secure variable
+  keep-history: true
+  on:
+    branch: master
+```
