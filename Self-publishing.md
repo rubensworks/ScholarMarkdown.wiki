@@ -18,7 +18,7 @@ Reference contents of `.travis.yml`:
 ```yaml
 language: ruby
 rvm:
-  - 2.4.0
+  - 2.4.4
 bundler_args: --without development
 script:
   - bundle exec nanoc compile
