@@ -231,6 +231,8 @@ The framework will call you when needed[^HollywoodPrinciple].
 [^HollywoodPrinciple]: This concept is also know as the: <q>Don't call us, we'll call you</q>
 ```
 
+_Warning: Make sure the footnote content is defined on a separate line, the footnote will not be recognised otherwise._
+
 Output:
 ```
 The framework will call you when needed<sup id="fnref:HollywoodPrinciple"><a href="#fn:HollywoodPrinciple" class="footnote">1</a></sup>.
