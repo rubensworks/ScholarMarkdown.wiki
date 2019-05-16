@@ -140,7 +140,7 @@ The following meta values will or can be emitted:
 
 ## Usage
 
-Basic form without parameters:
+Basic form without parameters (_enabled by default since version 2.3.0_):
 ```ruby
 require 'scholarmarkdown/filter/citation_metadata'
 
