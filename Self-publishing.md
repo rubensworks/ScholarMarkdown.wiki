@@ -1,6 +1,7 @@
 In order to share your article's message with the world,
 a good practise is to self-publish your article somewhere
 to avoid that people have to go through a paywall to read it.
+And since ScholarMarkdown includes [machine-readable metadata](https://github.com/rubensworks/ScholarMarkdown/wiki/Modules#citation-metadata) on your article, it will get indexed by services like Google Scholar;
 
 The output of ScholarMarkdown is a static webpage, which can easily be published on any Web server.
 
