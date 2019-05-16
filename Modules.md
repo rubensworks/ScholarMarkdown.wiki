@@ -14,6 +14,7 @@ require 'scholarmarkdown/filter/references_to_footer'
 require 'scholarmarkdown/filter/headerids_to_section'
 require 'scholarmarkdown/filter/dokieli_ui'
 require 'scholarmarkdown/filter/annotations'
+require 'scholarmarkdown/filter/citation_metadata'
 
 preprocess do
   # Enables math-mode
@@ -36,6 +37,13 @@ compile '/index.*' do
   filter :scholar_dokieli_ui
   filter :scholar_annotations, notifications: '...',
                                annotations: '...'
+  filter :scholar_citation_metadata, publication_date: '2019/01/01',
+                                     journal_title: 'Journal of Web Semantics',
+                                     volume: '54',
+                                     issue: '1',
+                                     firstpage: '4',
+                                     lastpage: '28',
+                                     doi: '10.1016/j.websem.2018.08.001'
 end
 ```
 
@@ -108,6 +116,51 @@ require 'scholarmarkdown/filter/citation'
 filter :scholar_citation, bibfile: items['/references.bib'],
                           style: 'lncs-custom'
 ```
+
+# Citation metadata
+
+Certain services like Google Scholar crawl the Web to find scholarly articles.
+In order to be indexed by these services, you have to [add certain _meta tags_ into your HTML](https://scholar.google.es/intl/en/scholar/inclusion.html#indexing).
+
+For this, ScholarMarkdown provides a filter (_enabled by default since version 2.3.0_) that emits all required metadata for getting indexed into Google Scholar. Optionally, you can provide additional parameters.
+
+The following meta values will or can be emitted:
+
+| Name | Required | Description |
+|------|----------|-------------|
+|`title` (_automatic_) | Yes | The full article title |
+|`author` (_automatic_) | Yes | All authors of the article |
+|`publication_date` (_automatic_) | Yes | The publication date of the article. By default, this will correspond to the last article update, but can be overridden via the parameters in the `Rules` file. |
+|`journal_title` | No | The full name of the journal |
+|`volume` | No | The journal volume number |
+|`issue` | No | The journal issue number |
+|`firstpage` | No | The starting page in the journal |
+|`lastpage` | No | The last page in the journal |
+|`doi` | No | The DOI of the article |
+
+## Usage
+
+Basic form without parameters:
+```ruby
+require 'scholarmarkdown/filter/citation_metadata'
+
+filter :scholar_citation_metadata
+```
+
+Form with all optional parameters:
+```ruby
+require 'scholarmarkdown/filter/citation_metadata'
+
+filter :scholar_citation_metadata, publication_date: '2019/01/01',
+                                   journal_title: 'Journal of Web Semantics',
+                                   volume: '54',
+                                   issue: '1',
+                                   firstpage: '4',
+                                   lastpage: '28',
+                                   doi: '10.1016/j.websem.2018.08.001'
+```
+
+**Important:** This filter must be defined **after** the `layout` definition.
 
 # Dokieli UI
 
