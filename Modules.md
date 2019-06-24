@@ -25,7 +25,10 @@ compile '/index.*' do
   filter :erb
   filter :scholar_citation, bibfile: items['/references.bib'],
                             style: 'lncs-custom'
-  filter :kramdown
+  filter :kramdown, math_engine: 'sskatex',
+                    math_engine_opts: {
+                      :katex_js=> File.join(Katex.gem_path, 'vendor', 'katex', 'javascripts', 'katex.js')
+                    }
   filter :scholar_acronym, acronyms: items['/acronyms.csv']
   filter :scholar_hyphenate_iri
   filter :scholar_include_code
