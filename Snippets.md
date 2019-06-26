@@ -152,7 +152,7 @@ Output:
 ```
 [RT: This is a comment about the text.]
 
-<strikethrough>This is a comment about the text. (RT)</strikethrough>
+<strike>This is a comment about the text. (RT)</strike>
 ```
 
 Optionally, you can specify the type of comment as follows:
