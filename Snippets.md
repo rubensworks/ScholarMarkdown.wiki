@@ -275,3 +275,10 @@ The framework will call you when needed<sup id="fnref:HollywoodPrinciple"><a hre
   </section>
 </footer>
 ```
+
+## Useful CSS classes
+
+Some basic CSS classes are available that offer specific functionality:
+
+* `printonly`: This content will only be shown in print-mode.
+* `no-label-increment`: Sections and figures with this class will not be numbered. (e.g. for acknowledgement sections)
