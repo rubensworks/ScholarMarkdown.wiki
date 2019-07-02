@@ -194,6 +194,31 @@ Output:
 
 This figure will be referenceable with the notation `[](#my-figure)`, which will output `Fig. 5`.
 
+Subfigures can also be included in a figure by giving them a `subfigure` class:
+
+```
+<figure id="figure-main">
+
+<figure id="figure-main-1" class="subfigure">
+<img src="a.png">
+<figcaption markdown="block">
+Subfigure 1
+</figcaption>
+</figure>
+
+<figure id="figure-main-2" class="subfigure">
+<img src="b.png">
+<figcaption markdown="block">
+Subfigure 2
+</figcaption>
+</figure>
+
+<figcaption markdown="block">
+Two figures
+</figcaption>
+</figure>
+```
+
 ## Code
 
 Input:
