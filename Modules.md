@@ -265,6 +265,16 @@ require 'scholarmarkdown/filter/labelify'
 filter :scholar_labelify
 ```
 
+## Sections and chapters
+
+By default, sections will be labeled as 'Section', 'Subsection', 'Subsubsection', ...
+By setting the `chapters` parameter to true, these labels will become 'Chapter', 'Section', 'Subsection', ...
+```
+...
+  filter :scholar_labelify, chapters: true
+...
+```
+
 # References to Footer
 
 Moves the references section into `<footer>`.
