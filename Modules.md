@@ -102,6 +102,10 @@ require 'scholarmarkdown/filter/acronym'
 filter :scholar_acronym, acronyms: items['/acronyms.csv']
 ```
 
+## List of acronyms
+
+Optionally, a list of acronyms can be displayed in a table by including `<div id="scholarmarkdown-acronyms-list"></div>` in your document.
+
 # Citation
 
 Define citations using [BibMarkdown](https://github.com/RubenVerborgh/BibMarkdown).
