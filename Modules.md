@@ -276,6 +276,25 @@ By setting the `chapters` parameter to true, these labels will become 'Chapter',
 ...
 ```
 
+## Table of Contents
+
+This module allows you to insert `<div id="toc-index"></div>` anywhere into your document to generate a table of contents from your present sections.
+
+The output structure will look like this:
+```html
+<ol class="index-entries index-entries-root" depth="0">
+  <li><a href="#introduction" class="index-entry-name">Introduction</a>
+      <ol class="index-entries" depth="1">
+        <li><a href="#research-question" class="index-entry-name">Research Question</a>
+        <li><a href="#hypotheses" class="index-entry-name">Hypotheses</a>
+      </ol>
+  </li>
+</ol>
+```
+
+By default, this index will be hidden in screen-mode, and only shown in print-mode.
+This can be changed via CSS.
+
 # References to Footer
 
 Moves the references section into `<footer>`.
