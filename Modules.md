@@ -278,7 +278,7 @@ By setting the `chapters` parameter to true, these labels will become 'Chapter',
 
 ## Table of Contents
 
-This module allows you to insert `<div id="toc-index"></div>` anywhere into your document to generate a table of contents from your present sections.
+This module allows you to insert `<div id="scholarmarkdown-toc-index"></div>` anywhere into your document to generate a table of contents from your present sections.
 
 The output structure will look like this:
 ```html
