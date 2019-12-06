@@ -50,6 +50,8 @@ compile '/index.*' do
 end
 ```
 
+Note that most filters must be added *before* the `layout` line, unless otherwise noted.
+
 All available modules are listed below.
 
 # Math mode
@@ -74,6 +76,8 @@ compile '/index.*' do
                     math_engine_opts: {
                       :katex_js=> File.join(Katex.gem_path, 'vendor', 'katex', 'javascripts', 'katex.js')
                     }
+  ...
+  layout '/default.*'
   ...
 end
 ```
