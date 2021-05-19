@@ -19,7 +19,7 @@ The following command will create an `article.pdf` file with A4 paper size assum
 chrome-headless-render-pdf --url http://localhost:3000/ --pdf article.pdf --paper-width 8.27 --paper-height 11.69 --no-margins
 ```
 
-If you want page numbers, this may be possible in the future through [a PR to chrome-headless-render-pdf](https://github.com/Szpadel/chrome-headless-render-pdf/pull/41), after which the following should be possible:
+If you want page numbers, the following is possible:
 
 ```
 chrome-headless-render-pdf --url http://localhost:3000/ --pdf article.pdf --paper-width 8.27 --paper-height 11.69 --no-margins \
