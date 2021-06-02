@@ -5,7 +5,7 @@ For this, there are several options.
 
 With ScholarMarkdown, you can serve your article in a browser,
 and print your article to PDF using your browser's built-in print-mode.
-This works best in Google Chrome.
+This works best in Firefox and Google Chrome.
 
 ## Automatic
 
