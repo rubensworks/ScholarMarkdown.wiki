@@ -46,6 +46,8 @@ jobs:
           CLEAN: true
 ```
 
+Make sure to run `bundle lock --add-platform x86_64-linux` once in your project (and push the changes to `Gemfile.lock`) before deploying via GitHub Actions.
+
 ## Travis
 
 Example of an articles that is automatically published using Travis and GitHub Pages: https://rdfostrich.github.io/article-mocha-2018/ ([source](https://github.com/rdfostrich/article-mocha-2018))
