@@ -243,6 +243,8 @@ Output:
 
 This figure will be referenceable with the notation `[](#my-code)`, which will output `Listing 1`.
 
+Code can be included by linking to a file on your system relative to the `/content` directory. The extension of the file must match the list of *readable file formats* which can be found (or edited) in your top level [`nanoc.yaml`](https://github.com/rubensworks/ScholarMarkdown/blob/master/bin/template/nanoc.yaml#L3) file under `text_extensions`.
+
 ## Footnotes
 
 When you are writing articles, you sometimes want to include something that should not be part of the main text, but should nevertheless be mentioned somehow. For this, footnotes are typically used.
